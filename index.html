@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Seat Reservation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet" />
+  <style>
+	* {
+	  box-sizing: border-box;
+	  font-family: 'Inter', sans-serif;
+	}
+
+	body {
+	  margin: 40px auto;
+	  max-width: 1400px;
+	  display: flex;
+	  flex-wrap: wrap;
+	  justify-content: space-between;
+	  align-items: flex-start;
+	  gap: 30px;
+	  background-color: #f5f7fa;
+	}
+
+	.layout-col {
+	  display: flex;
+	  flex-direction: column;
+	  align-items: center;
+	  width: 100%;
+	  max-width: 300px;
+	}
+
+	#middle {
+	  display: flex;
+	  flex-direction: column;
+	  align-items: center;
+	  width: 100%;
+	  max-width: 560px;
+	}
+
+	.card {
+	  background: #ffffff;
+	  padding: 20px;
+	  border-radius: 16px;
+	  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+	  width: 100%;
+	  margin-bottom: 20px;
+	}
+
+	.card h2 {
+	  margin-top: 0;
+	  margin-bottom: 15px;
+	  font-size: 1.25rem;
+	  color: #333;
+	}
+
+	.form-input {
+	  width: 100%;
+	  margin: 8px 0;
+	  padding: 10px;
+	  border: 1px solid #ccc;
+	  border-radius: 8px;
+	  font-size: 14px;
+	}
+
+	button {
+	  padding: 12px;
+	  width: 100%;
+	  border: none;
+	  background-color: #4d37c4;
+	  color: white;
+	  font-weight: 600;
+	  border-radius: 8px;
+	  cursor: pointer;
+	  transition: background-color 0.3s ease;
+	  margin-top: 10px;
+	}
+
+	button:hover {
+	  background-color: #614dca;
+	}
+
+	#seatsContainer {
+	  display: flex;
+	  flex-direction: column;
+	  align-items: center;
+	  padding: 20px;
+	  border-radius: 16px;
+	  background: #ffffff;
+	  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+	  width: 100%;
+	  max-width: 520px;
+	  overflow: auto;
+	}
+
+	#seats {
+	  display: grid;
+	  justify-items: center;
+	  gap: 10px;
+	  grid-template-columns: repeat(auto-fit, minmax(35px, 1fr));
+	  margin-top: 10px;
+	}
+
+	.seat {
+	  width: 38px;
+	  height: 38px;
+	  background-color: white;
+	  border: 1px solid #888;
+	  border-radius: 6px;
+	  text-align: center;
+	  line-height: 35px;
+	  cursor: pointer;
+	  position: relative;
+	  font-size: 14px;
+	  transition: transform 0.2s ease;
+	}
+
+	.seat:hover {
+	  transform: scale(1.05);
+	}
+
+	.seat.selected {
+	  background-color: #28a745;
+	  color: white;
+	}
+
+	.seat.reserved {
+	  background-color: #6c757d !important;
+	  color: white;
+	  cursor: not-allowed;
+	}
+
+	.seat:hover::after {
+	  content: attr(data-price);
+	  position: absolute;
+	  top: -28px;
+	  left: 50%;
+	  transform: translateX(-50%);
+	  background: #000;
+	  color: #fff;
+	  padding: 3px 8px;
+	  font-size: 12px;
+	  border-radius: 4px;
+	  white-space: nowrap;
+	  pointer-events: none;
+	}
+
+	#userDetails {
+	  font-weight: bold;
+	  margin-bottom: 10px;
+	}
+
+	#adminPanel {
+	  margin-bottom: 30px;
+	}
+
+	ul {
+	  padding-left: 20px;
+	  margin: 0;
+	}
+
+	@media (max-width: 768px) {
+	  body {
+		flex-direction: column;
+		align-items: center;
+	  }
+	}
+
+
+
+
+  </style>
+</head>
+<body>
+
+  <div class="layout-col">
+    <div class="card">
+      <h3>User Information</h3>
+      <form id="userForm">
+        <input type="text" id="name" placeholder="Name" class="form-input" required />
+        <input type="text" id="surname" placeholder="Surname" class="form-input" required />
+        <input type="email" id="email" placeholder="Email" class="form-input" required />
+        <input type="tel" id="phone_number" placeholder="Phone Number" class="form-input" required />
+        <input type="number" id="age" placeholder="Age" class="form-input" required />
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="middle">
+    <div id="adminPanel" class="card" style="display:none;">
+      <h3>Admin Interface</h3>
+      <input type="number" id="rows" placeholder="Number of Rows" class="form-input" min="1" />
+      <input type="number" id="columns" placeholder="Number of Columns" class="form-input" min="1" />
+      <button onclick="setSeats()">Set</button>
+    </div>
+
+    <div id="seatsContainer" style="display:none;" class="card">
+      <h3>User Interface</h3>
+      <div id="seats"></div>
+    </div>
+  </div>
+
+  <div class="layout-col">
+    <div class="card" id="reservationInfo" style="display:none;">
+      <h3>Selected Seats</h3>
+      <p id="userDetails"></p>
+      <ul id="selectedSeats"></ul>
+      <p id="totalPrice"></p>
+      <button onclick="confirmReservation()">Confirm Selection</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
